@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Communication Tool - Deaf Support</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    h3 {
+      margin-top: 20px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+    .red { background: red; }
+    .blue { background: blue; }
+    .green { background: green; }
+    .yellow { background: goldenrod; }
+    .orange { background: orange; }
+    .nav-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: #007BFF;
+      color: white;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🗣️ Communication Tool</h2>
+    <p>This page is for <b>deaf people that can't speak</b> and for <b>deaf people with vision problems</b>.</p>
+
+    <h3>Greetings</h3>
+    <div class="buttons">
+      <button class="red" onclick="speak('hello')">Hello</button>
+      <button class="blue" onclick="speak('how are you')">How are you</button>
+      <button class="green" onclick="speak('goodbye')">Goodbye</button>
+      <button class="yellow" onclick="speak('what is your name')">What’s your name?</button>
+      <button class="orange" onclick="speak('thank you')">Thank you</button>
+    </div>
+
+    <h3>Basic Needs</h3>
+    <div class="buttons">
+      <button class="red" onclick="speak('I am hungry')">I am hungry</button>
+      <button class="blue" onclick="speak('I am thirsty')">I am thirsty</button>
+      <button class="green" onclick="speak('I need to go to the toilet')">Toilet</button>
+      <button class="yellow" onclick="speak('I need to rest or sleep')">Rest / Sleep</button>
+    </div>
+
+    <h3>Places</h3>
+    <div class="buttons">
+      <button class="red" onclick="speak('home')">Home</button>
+      <button class="blue" onclick="speak('hospital')">Hospital</button>
+      <button class="green" onclick="speak('bedroom')">Bedroom</button>
+      <button class="yellow" onclick="speak('go outside')">Go outside</button>
+    </div>
+
+    <h3>Emergency</h3>
+    <div class="buttons">
+      <button class="red" onclick="speak('I feel I am sick')">I am sick</button>
+      <button class="blue" onclick="speak('I feel I am not happy')">Not happy</button>
+      <button class="green" onclick="speak('I need emergency')">Emergency</button>
+      <button class="yellow" onclick="speak('stay next to me')">Stay next to me</button>
+    </div>
+
+    <h3>More Phrases</h3>
+    <div class="buttons">
+      <button class="red" onclick="speak('yes')">Yes</button>
+      <button class="blue" onclick="speak('no')">No</button>
+      <button class="green" onclick="speak('please help me')">Help me</button>
+      <button class="yellow" onclick="speak('I am in pain')">I am in pain</button>
+    </div>
+
+    <button class="nav-btn" onclick="location.href='text-to-speech.html'">➡️ Next Page: Text to phrases</button>
+  </div>
+
+  <script>
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US"; // English by default
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
